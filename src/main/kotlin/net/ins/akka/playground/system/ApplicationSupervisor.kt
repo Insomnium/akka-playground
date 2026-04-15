@@ -5,6 +5,7 @@ import akka.actor.Props
 import net.ins.akka.playground.actor.AuditActor
 import net.ins.akka.playground.actor.ProcessorActor
 import net.ins.akka.playground.actor.RequestReceiverActor
+import net.ins.akka.playground.logger
 
 class ApplicationSupervisor : AbstractActor() {
 
@@ -22,11 +23,11 @@ class ApplicationSupervisor : AbstractActor() {
     }
 
     override fun createReceive(): Receive = receiveBuilder()
-        .matchAny { m -> println("Received unknown message: $m") }
+        .matchAny { m -> logger.error("Received unknown message: $m") }
         .build()
 
     override fun postStop() {
         super.postStop()
-        println("Application supervisor terminated")
+        logger.info("Application supervisor terminated")
     }
 }
